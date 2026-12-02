@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI API Key Checker & Playground</title>
+  <!-- Hand-drawn Sketch Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Main Full-Screen Sketchbook Workspace -->
+    <main class="container" id="cardContainer">
+      <header class="app-header">
+        <div class="header-top">
+          <h1>AI API Key Checker</h1>
+        </div>
+        <p class="subtitle">Verify API key validity, latency, supported models, and test live prompts directly in your browser.</p>
+      </header>
+
+      <div class="workspace-grid">
+        <!-- Left / Primary Column: Key Verification -->
+        <section class="panel verify-panel">
+          <h2 class="panel-title">🔑 1. Verify Credentials</h2>
+
+          <form id="checkerForm">
+            <div class="form-row-split">
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="provider">AI Provider</label>
+                  <div class="badge-group">
+                    <span class="badge exp-badge" id="expBadge">Experimental</span>
+                    <span class="badge auto-badge" id="autoBadge">Auto-detected</span>
+                  </div>
+                </div>
+                <select id="provider"></select>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="apiKey">API Key</label>
+                </div>
+                <div class="input-wrapper">
+                  <input
+                    type="password"
+                    id="apiKey"
+                    placeholder="Paste API key (auto-detects)..."
+                    required
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button type="button" class="toggle-btn" id="toggleVis">Show</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="checkbox-group">
+              <input type="checkbox" id="testQuota" />
+              <span>Also send a 1-token test request during verification (checks active billing)</span>
+            </label>
+
+            <div class="btn-row">
+              <button type="submit" class="submit-btn" id="checkBtn">
+                <span id="btnContent">Verify API Key</span>
+              </button>
+              <button type="button" class="clear-btn" id="clearBtn">Clear</button>
+            </div>
+          </form>
+
+          <div class="progress-track" id="progressTrack">
+            <div class="progress-bar"></div>
+          </div>
+
+          <div id="resultBox" class="result hidden"></div>
+        </section>
+
+        <!-- Right / Secondary Column: Interactive Playground -->
+        <section id="playgroundSection" class="panel playground hidden">
+          <div class="playground-header">
+            <h2 class="panel-title">🧪 2. Test It Yourself</h2>
+            <span class="pill-tag">Key Ready</span>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="modelSelect">Supported Model (Fetched for Your Key)</label>
+            </div>
+            <select id="modelSelect"></select>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="promptInput">Your Prompt</label>
+            </div>
+            <textarea id="promptInput" placeholder="Ask anything to test your API key...">Say hello in one short, witty sentence!</textarea>
+          </div>
+
+          <button type="button" class="test-btn" id="sendPromptBtn">
+            <span id="sendPromptContent">Send Test Prompt</span>
+          </button>
+
+          <div id="aiOutputBox" class="ai-output-box hidden"></div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        <p class="privacy-note">
+          🔒 100% Client-Side: Requests go directly from your browser to the official API. Nothing is stored or logged.
+        </p>
+        <p class="copyright">
+          &copy; <span id="currentYear"></span> <strong>@mewasim</strong>. All rights reserved.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
